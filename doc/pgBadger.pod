@@ -160,6 +160,11 @@ Options:
     --journalctl command   : command to use to replace PostgreSQL logfile by
 			     a call to journalctl. Basically it might be:
 				journalctl -u postgresql-9.5
+    --gcloud-log-gcp FILTER : command to execute to retrieve log entries from
+                             Google Cloud Logging. pgBadger will open a pipe
+                             to the gcloud command and parse log entries generated
+                             by the command. The log format will be automatically
+                             set to jsonlog.
     --pid-dir path         : set the path where the pid file must be stored.
                              Default /tmp
     --pid-file file        : set the name of the pid file to manage concurrent
@@ -339,6 +344,11 @@ in JSON format. It is autodetected by pgBadger but in case you need to force
 the log format use `jsonlog`:
 
     pgbadger -f jsonlog -o cloudsql_out.html cloudsql.log
+
+pgBadger also supports logs from Google Cloud Logging, you can pipe the
+output of gcloud to pgbadger or use the dedicated option:
+
+    pgbadger --gcloud-log-gcp 'resource.type="cloudsql_database" log_name="projects/your-project-id/logs/cloudsql.googleapis.com%2Fpostgres.log"'
 
 This is the same as with the jsonlog extension, the json format is different
 but pgBadger can parse both formats.

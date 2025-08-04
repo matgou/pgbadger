@@ -250,6 +250,7 @@ sub spawn
 
 # Command line options
 my $journalctl_cmd          = '';
+my $gcloud_log_gcp          = '';
 my $zcat_cmd                = 'gunzip -c';
 my $zcat                    = $zcat_cmd;
 my $bzcat                   = 'bunzip2 -c';
@@ -565,6 +566,7 @@ my $result = GetOptions(
 	'month-report=s'	   => \$month_report,
 	'day-report=s'	           => \$day_report,
 	'noexplain!'               => \$noexplain,
+	'gcloud-log-gcp=s'         => \$gcloud_log_gcp,
 	'command=s'                => \$log_command,
 	'no-week!'                 => \$noweekreport,
 	'explain-url=s'            => \$EXPLAIN_URL,
@@ -662,6 +664,15 @@ if ($journalctl_cmd)
 		$journalctl_cmd .= " --output='short-iso'";
 		push(@ARGV, $journalctl_cmd);
 	}
+}
+
+# Add gcloud command to file list
+if ($gcloud_log_gcp)
+{
+	# Set the gcloud command to be executed.
+	$log_command = "gcloud logging read '$gcloud_log_gcp' --format=json";
+	# Force jsonlog format
+	$format = 'jsonlog';
 }
 
 # Add custom command to file list

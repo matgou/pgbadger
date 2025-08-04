@@ -1,0 +1,202 @@
+
+pgBadger ::
+
+- Global information ---------------------------------------------------
+
+Generated on Mon Aug  4 13:06:30 2025
+Log file: t/fixtures/stmt_type.log
+Parsed 36 log entries in 2s
+Log start from 2019-10-21 12:03:31 to 2019-10-21 12:03:51
+
+
+
+- Overall statistics ---------------------------------------------------
+
+Number of unique normalized queries: 12
+Number of queries: 12
+Total query duration: 37ms
+First query: 2019-10-21 12:03:31
+Last query: 2019-10-21 12:03:51
+Query peak: 3 queries/s at 2019-10-21 12:03:33
+Number of events: 0
+Number of unique normalized events: 0
+
+
+- Hourly statistics ----------------------------------------------------
+
+Report not supported by text format
+
+
+- Queries by type ------------------------------------------------------
+
+Type     Count     Percentage
+SELECT: 1 8.33%
+INSERT: 1 8.33%
+UPDATE: 1 8.33%
+DELETE: 1 8.33%
+COPY FROM: 1 8.33%
+COPY TO: 1 8.33%
+CTE: 1 8.33%
+DDL: 1 8.33%
+TCL: 2 16.67%
+CURSOR: 2 16.67%
+
+
+- Slowest queries ------------------------------------------------------
+
+Rank     Duration (s)     Query
+1) 9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+--
+2) 7ms - COPY country TO STDOUT (DELIMITER '|');
+--
+3) 7ms - CREATE TABLE test (data text);
+--
+4) 3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+--
+5) 2ms - FETCH 1 FROM test_curs1;
+--
+6) 2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+--
+7) 1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+--
+8) 1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+--
+9) 1ms - COMMIT;
+--
+10) 0ms - SELECT * FROM test;
+--
+11) 0ms - DELETE FROM test;
+--
+12) 0ms - BEGIN;
+--
+
+- Queries that took up the most time (N) -------------------------------
+
+Rank     Total duration      Times executed     Min/Max/Avg duration (s)     Query
+1) 9ms - 1 - 9ms/9ms/9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+--
+	- Example 1: 9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+2) 7ms - 1 - 7ms/7ms/7ms - COPY country TO STDOUT (DELIMITER '|');
+--
+	- Example 1: 7ms - COPY country TO STDOUT (DELIMITER '|');
+3) 7ms - 1 - 7ms/7ms/7ms - CREATE TABLE test (data text);
+--
+	- Example 1: 7ms - CREATE TABLE test (data text);
+4) 3ms - 1 - 3ms/3ms/3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+--
+	- Example 1: 3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+5) 2ms - 1 - 2ms/2ms/2ms - FETCH 1 FROM test_curs1;
+--
+	- Example 1: 2ms - FETCH 1 FROM test_curs1;
+6) 2ms - 1 - 2ms/2ms/2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+--
+	- Example 1: 2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+7) 1ms - 1 - 1ms/1ms/1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+--
+	- Example 1: 1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+8) 1ms - 1 - 1ms/1ms/1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+--
+	- Example 1: 1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+9) 1ms - 1 - 1ms/1ms/1ms - COMMIT;
+--
+	- Example 1: 1ms - COMMIT;
+10) 0ms - 1 - 0ms/0ms/0ms - SELECT * FROM test;
+--
+	- Example 1: 0ms - SELECT * FROM test;
+11) 0ms - 1 - 0ms/0ms/0ms - DELETE FROM test;
+--
+	- Example 1: 0ms - DELETE FROM test;
+12) 0ms - 1 - 0ms/0ms/0ms - BEGIN;
+--
+	- Example 1: 0ms - BEGIN;
+
+- Most frequent queries (N) --------------------------------------------
+
+Rank     Times executed     Total duration     Min/Max/Avg duration (s)     Query
+1) 1 - 1ms - 1ms/1ms/1ms - COMMIT;
+--
+	Example 1: 1ms - COMMIT;
+2) 1 - 0ms - 0ms/0ms/0ms - BEGIN;
+--
+	Example 1: 0ms - BEGIN;
+3) 1 - 7ms - 7ms/7ms/7ms - CREATE TABLE test (data text);
+--
+	Example 1: 7ms - CREATE TABLE test (data text);
+4) 1 - 9ms - 9ms/9ms/9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+--
+	Example 1: 9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+5) 1 - 1ms - 1ms/1ms/1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+--
+	Example 1: 1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+6) 1 - 2ms - 2ms/2ms/2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+--
+	Example 1: 2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+7) 1 - 3ms - 3ms/3ms/3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+--
+	Example 1: 3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+8) 1 - 0ms - 0ms/0ms/0ms - SELECT * FROM test;
+--
+	Example 1: 0ms - SELECT * FROM test;
+9) 1 - 2ms - 2ms/2ms/2ms - FETCH 1 FROM test_curs1;
+--
+	Example 1: 2ms - FETCH 1 FROM test_curs1;
+10) 1 - 7ms - 7ms/7ms/7ms - COPY country TO STDOUT (DELIMITER '|');
+--
+	Example 1: 7ms - COPY country TO STDOUT (DELIMITER '|');
+11) 1 - 0ms - 0ms/0ms/0ms - DELETE FROM test;
+--
+	Example 1: 0ms - DELETE FROM test;
+12) 1 - 1ms - 1ms/1ms/1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+--
+	Example 1: 1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+
+- Slowest queries (N) --------------------------------------------------
+
+Rank     Min/Max/Avg duration (s)     Times executed     Total duration     Query
+1) 9ms/9ms/9ms - 1 - 9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+--
+	Example 1: 9ms - DECLARE CURSOR test_curs1 AS SELECT * FROM test WHERE (k0_.tokens @@ to_tsquery('камень & почка & !" & ![ & !]')) = true ORDER BY k0_.updated_at DESC LIMIT 1;
+2) 7ms/7ms/7ms - 1 - 7ms - COPY country TO STDOUT (DELIMITER '|');
+--
+	Example 1: 7ms - COPY country TO STDOUT (DELIMITER '|');
+3) 7ms/7ms/7ms - 1 - 7ms - CREATE TABLE test (data text);
+--
+	Example 1: 7ms - CREATE TABLE test (data text);
+4) 3ms/3ms/3ms - 1 - 3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+--
+	Example 1: 3ms - WITH wf1 AS ( SELECT id FROM t1) DELETE FROM test WHERE col1 = wf1.id;
+5) 2ms/2ms/2ms - 1 - 2ms - FETCH 1 FROM test_curs1;
+--
+	Example 1: 2ms - FETCH 1 FROM test_curs1;
+6) 2ms/2ms/2ms - 1 - 2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+--
+	Example 1: 2ms - INSERT INTO test SELECT 'data' FROM generate_series(1, 100);
+7) 1ms/1ms/1ms - 1 - 1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+--
+	Example 1: 1ms - COPY country FROM '/usr1/proj/bray/sql/country_data';
+8) 1ms/1ms/1ms - 1 - 1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+--
+	Example 1: 1ms - UPDATE test SET col1='forêt & océan' WHERE col2 = 1;
+9) 1ms/1ms/1ms - 1 - 1ms - COMMIT;
+--
+	Example 1: 1ms - COMMIT;
+10) 0ms/0ms/0ms - 1 - 0ms - SELECT * FROM test;
+--
+	Example 1: 0ms - SELECT * FROM test;
+11) 0ms/0ms/0ms - 1 - 0ms - DELETE FROM test;
+--
+	Example 1: 0ms - DELETE FROM test;
+12) 0ms/0ms/0ms - 1 - 0ms - BEGIN;
+--
+	Example 1: 0ms - BEGIN;
+
+- Most frequent events (N) ---------------------------------------------
+
+
+- Logs per type ---------------------------------------------
+
+Logs type	Count	Percentage
+LOG		12	100.00%
+
+
+Report generated by pgBadger 13.1 (http://pgbadger.darold.net/).
